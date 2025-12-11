@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Account UI</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .control-group { margin-bottom: 20px; border: 1px solid #ccc; padding: 15px; border-radius: 5px; }
+        #log { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; height: 200px; overflow-y: scroll; }
+    </style>
+</head>
+<body>
+
+    <h1>Bank Account Manager</h1>
+
+    <div class="control-group">
+        <h3>1. Create Account</h3>
+        <input type="text" id="accNumInput" placeholder="Account Number (e.g., A-101)">
+        <input type="number" id="initBalInput" placeholder="Initial Balance">
+        <button onclick="createAccount()">Create Account</button>
+    </div>
+
+    <div class="control-group">
+        <h3>2. Transactions</h3>
+        <input type="number" id="amountInput" placeholder="Enter Amount">
+        <button onclick="performDeposit()">Deposit</button>
+        <button onclick="performWithdraw()">Withdraw</button>
+    </div>
+
+    <h3>Transaction Log:</h3>
+    <div id="log"></div>
+
+    <script>
+        let currentAccount = null;
+
+        function updateLog(message) {
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += `<p>${message}</p>`;
+            logDiv.scrollTop = logDiv.scrollHeight; 
+        }
+
+        class BankAccount {
+            constructor(accountNumber, balance = 0) {
+                this.accountNumber = accountNumber;
+                this.balance = Number(balance);
+                updateLog(`<strong>Account Created:</strong> ${this.accountNumber} | Balance: $${this.balance}`);
+            }
+
+            deposit(amount) {
+                amount = Number(amount);
+                if (amount > 0) {
+                    this.balance += amount;
+                    updateLog(`[${this.accountNumber}] Deposited: $${amount} | New Balance: $${this.balance}`);
+                } else {
+                    updateLog(`Error: Deposit amount must be positive.`);
+                }
+            }
+
+            withdraw(amount) {
+                amount = Number(amount);
+                if (amount <= 0) {
+                    updateLog(`Error: Withdrawal amount must be positive.`);
+                    return;
+                }
+
+                if (amount <= this.balance) {
+                    this.balance -= amount;
+                    updateLog(`[${this.accountNumber}] Withdrew: $${amount} | New Balance: $${this.balance}`);
+                } else {
+                    updateLog(`Error: Insufficient funds. Balance is $${this.balance}`);
+                }
+            }
+        }
+
+        function createAccount() {
+            const accNum = document.getElementById('accNumInput').value;
+            const initBal = document.getElementById('initBalInput').value;
+
+            if (accNum === "") {
+                alert("Please enter an Account Number.");
+                return;
+            }
+
+            currentAccount = new BankAccount(accNum, initBal);
+        }
+
+        function performDeposit() {
+            if (!currentAccount) {
+                alert("Please create an account first.");
+                return;
+            }
+            const amount = document.getElementById('amountInput').value;
+            currentAccount.deposit(amount);
+        }
+
+        function performWithdraw() {
+            if (!currentAccount) {
+                alert("Please create an account first.");
+                return;
+            }
+            const amount = document.getElementById('amountInput').value;
+            currentAccount.withdraw(amount);
+        }
+
+    </script>
+
+</body>
+</html>

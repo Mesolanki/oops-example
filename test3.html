@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rectangle Calculator</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .input-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 60px; }
+        button { margin-top: 10px; padding: 5px 15px; cursor: pointer; }
+        #results { margin-top: 20px; font-weight: bold; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <h2>Rectangle Calculator</h2>
+
+    <div class="input-group">
+        <label for="width">Width:</label>
+        <input type="number" id="width" placeholder="Enter width">
+    </div>
+
+    <div class="input-group">
+        <label for="height">Height:</label>
+        <input type="number" id="height" placeholder="Enter height">
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="results"></div>
+
+    <script>
+        class Rectangle {
+            constructor(width, height) {
+                this.width = Number(width);
+                this.height = Number(height);
+            }
+
+            calculateArea() {
+                return this.width * this.height;
+            }
+
+            calculatePerimeter() {
+                return 2 * (this.width + this.height);
+            }
+        }
+
+        function calculate() {
+            const widthInput = document.getElementById('width').value;
+            const heightInput = document.getElementById('height').value;
+
+            if (widthInput === '' || heightInput === '') {
+                document.getElementById('results').innerText = "Please enter both width and height.";
+                return;
+            }
+
+            const myRect = new Rectangle(widthInput, heightInput);
+            
+            const area = myRect.calculateArea();
+            const perimeter = myRect.calculatePerimeter();
+
+            document.getElementById('results').innerHTML = 
+                `Area: ${area} <br> Perimeter: ${perimeter}`;
+        }
+    </script>
+
+</body>
+</html>
